@@ -35,6 +35,12 @@ Below is a step-by-step tutorial on how to use ACF to add these entity types to 
 
 The CYOA Story Builder plugin allows you to create interactive, branching narratives. By integrating ACF, you can introduce new entity types like **Lore**, **Organizations**, and **Laws**, enriching your stories with deeper world-building elements without modifying the plugin's code.
 
+Instead of modifying the core plugin or writing custom code from scratch, you can leverage the power of **Advanced Custom Fields (ACF)**. ACF is a popular WordPress plugin that allows you to add custom fields and meta information to your posts, pages, and custom post types. By using ACF, you can create a flexible and easily maintainable way to manage various entity types without altering the CYOA Story Builder plugin itself. This approach enables you to extend the plugin's capabilities, integrate additional content types seamlessly, and keep your customization future-proof by avoiding direct changes to the plugin's code.
+
+In this tutorial, you'll learn how to use ACF to add new entity types—such as Lore, Organizations, and Laws—to your CYOA stories. These additions will enrich the storytelling experience by allowing you to provide deeper background information, connect related entities, and add a sense of realism to the world you are creating. Whether you're looking to add historical context, define factions or groups, or establish rules and regulations within your story's world, ACF will give you the tools to do it in a structured and manageable way.
+
+By the end of this guide, you'll have the skills to create custom post types for these new entity types, set up ACF fields to manage their data, and display them effectively within your stories. You'll also learn some tips on how to use these entities to enhance interactivity, making the story more engaging for your audience. Let's get started on expanding your storytelling toolkit!
+
 ---
 
 ## **Installing Advanced Custom Fields**
