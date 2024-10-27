@@ -1,4 +1,4 @@
-Yes, you can use Advanced Custom Fields (ACF) to add these entity types without adding further features to your plugin. ACF allows you to create custom fields and custom post types (CPTs) to store and display additional content types like Lore, Organizations, and Laws. This approach keeps your plugin streamlined while extending its functionality through ACF.
+Yes, you can use [Advanced Custom Fields](https://www.advancedcustomfields.com/) (ACF) to add these entity types without adding further features to your plugin. ACF allows you to create custom fields and custom post types (CPTs) to store and display additional content types like Lore, Organizations, and Laws. This approach keeps your plugin streamlined while extending its functionality through ACF.
 
 Below is a step-by-step tutorial on how to use ACF to add these entity types to your CYOA Story Builder WordPress plugin.
 
@@ -10,7 +10,7 @@ Below is a step-by-step tutorial on how to use ACF to add these entity types to 
 
 **Prerequisites:**
 
-- WordPress installed with the CYOA Story Builder plugin activated.
+- WordPress installed with the [CYOA Story Builder](https://github.com/sethshoultes/cyoa-interactive-story-builder) plugin activated.
 - ACF plugin installed and activated (the free version is sufficient, but ACF Pro offers more features).
 - Optional: Familiarity with WordPress custom post types (CPTs) and basic theme editing.
 
