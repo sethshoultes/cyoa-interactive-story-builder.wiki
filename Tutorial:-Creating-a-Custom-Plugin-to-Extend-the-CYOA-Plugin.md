@@ -2,33 +2,48 @@ Creating a custom WordPress plugin that adds new entity types—such as **Items*
 
 ---
 
-## **Creating the Custom Plugin**
+# **Creating the Custom Plugin: CYOA Entities**
 
-### **Step 1: Set Up the Plugin Structure**
+This plugin will:
 
-1. **Create a New Plugin File:**
+- Register custom post types for your entities (Items, Weapons, Vehicles, Locations, Lore, Organizations, and Laws).
+- Use Advanced Custom Fields (ACF) to add custom fields to these entities.
+- Integrate with your existing templates to display entity information.
 
-   - Navigate to your WordPress installation's `wp-content/plugins` directory.
-   - Create a new folder called `cyoa-entities`.
-   - Inside this folder, create a file named `cyoa-entities.php`.
+---
 
-2. **Plugin Header Information:**
+## **Step 1: Set Up the Plugin Structure**
 
-   In `cyoa-entities.php`, add the plugin header at the top:
+### **1. Create the Plugin Folder and File**
 
-   ```php
-   <?php
-   /*
-   Plugin Name: CYOA Entities
-   Description: Adds custom post types and fields for the CYOA Story Builder plugin.
-   Version: 1.0
-   Author: Your Name
-   */
-   ```
+- Navigate to your WordPress installation's `wp-content/plugins` directory.
+- Create a new folder named `cyoa-entities`.
+- Inside this folder, create a file named `cyoa-entities.php`.
 
-### **Step 2: Register Custom Post Types (CPTs)**
+### **2. Add the Plugin Header Information**
 
-We will register CPTs for each entity type.
+In `cyoa-entities.php`, add the following code at the top:
+
+```php
+<?php
+/*
+Plugin Name: CYOA Entities
+Description: Adds custom post types and integrates entities with the CYOA Story Builder plugin.
+Version: 1.0
+Author: Your Name
+Text Domain: cyoa-entities
+*/
+```
+
+This header provides WordPress with the necessary information about your plugin.
+
+---
+
+## **Step 2: Register Custom Post Types (CPTs)**
+
+We'll register CPTs for each entity type using the `register_post_type` function.
+
+Add the following code to `cyoa-entities.php`:
 
 ```php
 // Prevent direct access
@@ -39,13 +54,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register custom post types
 function cyoa_register_custom_post_types() {
     $entity_types = [
-        'item'          => 'Item',
-        'weapon'        => 'Weapon',
-        'vehicle'       => 'Vehicle',
-        'location'      => 'Location',
-        'lore'          => 'Lore',
-        'organization'  => 'Organization',
-        'law'           => 'Law',
+        'iasb_item'          => 'Item',
+        'iasb_weapon'        => 'Weapon',
+        'iasb_vehicle'       => 'Vehicle',
+        'iasb_location'      => 'Location',
+        'iasb_lore'          => 'Lore',
+        'iasb_organization'  => 'Organization',
+        'iasb_law'           => 'Law',
     ];
 
     foreach ( $entity_types as $slug => $singular ) {
@@ -63,24 +78,20 @@ function cyoa_register_custom_post_types() {
             'view_item'             => 'View ' . $singular,
             'all_items'             => 'All ' . $plural,
             'search_items'          => 'Search ' . $plural,
-            'parent_item_colon'     => 'Parent ' . $plural . ':',
             'not_found'             => 'No ' . strtolower( $plural ) . ' found.',
             'not_found_in_trash'    => 'No ' . strtolower( $plural ) . ' found in Trash.',
+            'parent_item_colon'     => '',
+            'menu_name'             => $plural,
         ];
 
         $args = [
             'labels'             => $labels,
             'public'             => true,
-            'publicly_queryable' => true,
-            'show_in_menu'       => true,
-            'query_var'          => true,
-            'rewrite'            => [ 'slug' => $slug ],
-            'capability_type'    => 'post',
             'has_archive'        => true,
-            'hierarchical'       => false,
-            'menu_position'      => null,
-            'supports'           => [ 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'comments' ],
-            'show_in_rest'       => true, // Enable Gutenberg editor
+            'rewrite'            => [ 'slug' => strtolower( $plural ) ],
+            'supports'           => [ 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ],
+            'show_in_rest'       => true, // Enables Gutenberg editor support
+            'taxonomies'         => [],
         ];
 
         register_post_type( $slug, $args );
@@ -91,234 +102,329 @@ add_action( 'init', 'cyoa_register_custom_post_types' );
 
 **Explanation:**
 
-- The function `cyoa_register_custom_post_types` loops through each entity type and registers a CPT with appropriate labels and arguments.
-- `show_in_rest` is set to `true` to support the Gutenberg editor.
-- The CPTs are made public and support features like title, editor, thumbnail, etc.
+- **Prevent Direct Access:** The check for `ABSPATH` ensures the file is not directly accessed.
+- **Function `cyoa_register_custom_post_types()`:** Registers each entity type as a custom post type.
+- **Entity Types:** Uses your specified slugs with the `iasb_` prefix to avoid conflicts.
+- **Labels and Arguments:** Sets up the necessary labels and arguments for each CPT.
 
-### **Step 3: Integrate Advanced Custom Fields (ACF)**
+---
 
-Since you want to avoid adding more features to the plugin, we'll use ACF's UI to add custom fields.
+## **Step 3: Integrate Advanced Custom Fields (ACF)**
 
-1. **Install and Activate ACF:**
+Since you want to use ACF to add custom fields without adding more features to the plugin, we won't include code for custom fields in the plugin. Instead, we'll guide you on setting up ACF fields.
 
-   - In your WordPress dashboard, go to **Plugins > Add New**.
-   - Search for **Advanced Custom Fields**.
-   - Install and activate the plugin.
+### **1. Install and Activate ACF**
 
-2. **Create Custom Field Groups:**
+- Go to **Plugins > Add New** in your WordPress dashboard.
+- Search for **Advanced Custom Fields**.
+- Install and activate the plugin by WP Engine.
 
-   - Navigate to **Custom Fields > Add New**.
-   - For each entity type, create a field group.
+### **2. Create Custom Fields for Entities**
 
-#### **Example: Adding Fields for Items**
+You'll need to create field groups for each entity type.
 
-- **Field Group:** Item Fields
-- **Location Rule:** Post Type is equal to **Item**
+#### **Example: Creating Fields for Items**
 
-**Add Fields:**
+1. **Navigate to:** **Custom Fields > Add New**.
+2. **Field Group Title:** **Item Fields**.
+3. **Location Rules:** Show this field group if **Post Type** is equal to **Item** (`iasb_item`).
+4. **Add Fields:**
 
-1. **Item Type**
+   - **Item Type**
+     - Field Label: **Item Type**
+     - Field Name: `item_type`
+     - Field Type: **Select**
+     - Choices: Add options like `Consumable`, `Equipment`, `Quest Item`, etc.
 
-   - Field Label: **Item Type**
-   - Field Name: `item_type`
-   - Field Type: **Select**
-   - Choices: e.g., `Consumable`, `Equipment`, `Quest Item`, etc.
+   - **Rarity**
+     - Field Label: **Rarity**
+     - Field Name: `rarity`
+     - Field Type: **Select**
+     - Choices: `Common`, `Uncommon`, `Rare`, `Epic`, `Legendary`
 
-2. **Rarity**
+   - **Value**
+     - Field Label: **Value**
+     - Field Name: `value`
+     - Field Type: **Number**
 
-   - Field Label: **Rarity**
-   - Field Name: `rarity`
-   - Field Type: **Select**
-   - Choices: `Common`, `Uncommon`, `Rare`, `Epic`, `Legendary`
+   - **Description**
+     - Field Label: **Description**
+     - Field Name: `description`
+     - Field Type: **Textarea**
 
-3. **Value**
+5. **Publish** the field group.
 
-   - Field Label: **Value**
-   - Field Name: `value`
-   - Field Type: **Number**
+**Repeat this process for other entity types**, adding relevant fields.
 
-4. **Description**
+---
 
-   - Field Label: **Description**
-   - Field Name: `description`
-   - Field Type: **Textarea**
+## **Step 4: Update Templates to Display Entities**
 
-**Repeat this process for other entity types, adding fields relevant to each.**
+Now, we'll integrate your provided item and story templates.
 
-### **Step 4: Display Custom Fields in Templates**
+### **1. Create Template Files in Your Theme**
 
-To display the custom fields, you need to edit your theme's template files.
+- **Item Template:** `single-iasb_item.php`
+- **Story Template:** `single-iasb_story.php`
 
-#### **Option 1: Using Default Templates**
+Place these files in your theme's folder. If your theme doesn't support custom templates for CPTs, you may need to modify it or use a child theme.
 
-If you don't have custom templates for your CPTs, WordPress will use `single.php`.
+### **2. Item Template**
 
-In `single.php`, you can add conditional statements to check for the post type.
-
-**Example:**
-
-```php
-<?php
-get_header();
-
-while ( have_posts() ) :
-    the_post();
-
-    $post_type = get_post_type();
-
-    if ( 'item' === $post_type ) {
-        // Include item template
-        get_template_part( 'template-parts/content', 'item' );
-    } elseif ( 'weapon' === $post_type ) {
-        // Include weapon template
-        get_template_part( 'template-parts/content', 'weapon' );
-    } else {
-        // Default content
-        get_template_part( 'template-parts/content', get_post_format() );
-    }
-
-endwhile;
-
-get_footer();
-```
-
-#### **Option 2: Creating Custom Template Files**
-
-Create a template file for each CPT.
-
-- `single-item.php`
-- `single-weapon.php`
-- `single-vehicle.php`
-- etc.
-
-**Example: `single-item.php`**
+Use your provided item template code. Create a file named `single-iasb_item.php` in your theme directory and add the following code:
 
 ```php
 <?php
+// single-iasb_item.php
 get_header();
 
-while ( have_posts() ) :
-    the_post();
-    ?>
-    <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-        <h1><?php the_title(); ?></h1>
-        <div class="item-content">
-            <?php the_content(); ?>
-        </div>
-        <ul class="item-meta">
-            <li><strong>Item Type:</strong> <?php the_field( 'item_type' ); ?></li>
-            <li><strong>Rarity:</strong> <?php the_field( 'rarity' ); ?></li>
-            <li><strong>Value:</strong> <?php the_field( 'value' ); ?></li>
-        </ul>
-    </article>
-    <?php
-endwhile;
-
-get_footer();
-```
-
-**Note:** Replace `the_field( 'field_name' );` with the actual field names you've set in ACF.
-
-### **Step 5: Using Entities in CYOA Stories**
-
-To include entity information within your stories, you can use ACF shortcodes or create custom shortcodes.
-
-#### **Option 1: Using ACF Shortcodes**
-
-ACF provides a shortcode to display custom field values.
-
-**Syntax:**
-
-```plaintext
-[acf field="field_name" post_id="123"]
-```
-
-**Example:**
-
-In your story content:
-
-```plaintext
-You found a mysterious item: [acf field="item_type" post_id="123"]. It's known to be quite [acf field="rarity" post_id="123"] and valued at [acf field="value" post_id="123"] gold coins.
-```
-
-Replace `123` with the ID of the item post.
-
-#### **Option 2: Creating Custom Shortcodes**
-
-If you need more control, you can create custom shortcodes in your plugin.
-
-**Add to `cyoa-entities.php`:**
-
-```php
-// Shortcode to display entity information
-function cyoa_entity_info_shortcode( $atts ) {
-    $atts = shortcode_atts( array(
-        'id'   => null,
-        'type' => '',
-    ), $atts, 'entity_info' );
-
-    if ( ! $atts['id'] || ! $atts['type'] ) {
-        return '';
-    }
-
-    $post = get_post( $atts['id'] );
-
-    if ( ! $post || $post->post_type !== $atts['type'] ) {
-        return '';
-    }
-
-    setup_postdata( $post );
-
-    ob_start();
-
-    // Customize the output based on entity type
-    if ( 'item' === $atts['type'] ) {
+if (have_posts()) :
+    while (have_posts()) : the_post();
         ?>
-        <div class="entity-item">
-            <h2><?php the_title(); ?></h2>
-            <p><?php the_field( 'description' ); ?></p>
-            <ul>
-                <li><strong>Type:</strong> <?php the_field( 'item_type' ); ?></li>
-                <li><strong>Rarity:</strong> <?php the_field( 'rarity' ); ?></li>
-                <li><strong>Value:</strong> <?php the_field( 'value' ); ?></li>
-            </ul>
-        </div>
+        <article id="post-<?php the_ID(); ?>" <?php post_class('story_builder item_builder'); ?>>
+            <!-- Title -->
+            <h1 class="story-story-title"><?php the_title(); ?></h1>
+            
+            <!-- Featured Image (Optional) -->
+            <?php if (has_post_thumbnail()) : ?>
+                <div class="item-image">
+                    <?php the_post_thumbnail('large', array('alt' => get_the_title())); ?>
+                </div>
+            <?php endif; ?>
+            
+            <!-- Meta Information -->
+            <div class="story-story-meta item-meta">
+                <?php
+                // Display item type from ACF field
+                $item_type = get_field('item_type');
+                if ($item_type) {
+                    echo '<span class="item-type"><i class="fas fa-archive"></i> <strong>' . __('Type:', 'story-builder') . '</strong> ' . esc_html($item_type) . '</span>';
+                }
+                ?>
+            </div>
+
+            <!-- Content -->
+            <div class="story-content item-content">
+                <?php
+                // Display the description from ACF field
+                $description = get_field('description');
+                if ($description) {
+                    echo wpautop($description);
+                } else {
+                    the_content();
+                }
+                ?>
+            </div>
+            
+            <?php
+            // Allow themes/plugins to add additional content after item content
+            do_action('iasb_after_item_content', get_the_ID());
+            ?>
+        </article>
         <?php
-    }
-    // Add cases for other entity types...
+    endwhile;
+endif;
 
-    wp_reset_postdata();
-
-    return ob_get_clean();
-}
-add_shortcode( 'entity_info', 'cyoa_entity_info_shortcode' );
+get_footer();
 ```
 
-**Usage:**
+**Explanation:**
 
-```plaintext
-[entity_info id="123" type="item"]
+- **Meta Information:** Retrieves and displays the `item_type` field from ACF.
+- **Content:** Displays the `description` field from ACF if available; otherwise, it displays the post content.
+
+### **3. Story Template**
+
+Create a file named `single-iasb_story.php` in your theme directory and add the following code:
+
+```php
+<?php
+// single-iasb_story.php
+get_header();
+
+if (have_posts()) :
+    while (have_posts()) : the_post();
+
+        // Get the current post ID and user ID
+        $post_id = get_the_ID();
+        $user_id = get_current_user_id();
+
+        // Existing code to handle universes and user progress...
+
+        ?>
+        <article id="post-<?php the_ID(); ?>" <?php post_class('story_builder'); ?>>
+            <h1 class="story-story-title"><?php the_title(); ?></h1>
+            <div class="story-story-meta">
+                <?php
+                // Display breadcrumb navigation
+                // iasb_display_breadcrumbs($post_id);
+                ?>
+            </div>
+            <?php if (has_post_thumbnail()) : ?>
+                <div class="single-story-image">
+                    <?php the_post_thumbnail('large', array('alt' => get_the_title())); ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="story-content">
+                <?php the_content(); ?>
+            </div>
+
+            <?php
+            // Existing code for universes, user progress, etc.
+
+            // Display Entities Associated with the Story
+            ?>
+            <div class="story-entities">
+                <?php
+                // Function to display entities
+                function iasb_display_entities($post_id, $field_name, $entity_label) {
+                    $entities = get_field($field_name, $post_id);
+                    if ($entities) {
+                        echo '<h3>' . sprintf(__('Related %s:', 'story-builder'), $entity_label) . '</h3>';
+                        echo '<ul>';
+                        foreach ($entities as $entity) {
+                            echo '<li><a href="' . get_permalink($entity->ID) . '">' . get_the_title($entity->ID) . '</a></li>';
+                        }
+                        echo '</ul>';
+                    }
+                }
+
+                // Display Items
+                iasb_display_entities($post_id, 'iasb_story_items', 'Items');
+
+                // Display Weapons
+                iasb_display_entities($post_id, 'iasb_story_weapons', 'Weapons');
+
+                // Display Vehicles
+                iasb_display_entities($post_id, 'iasb_story_vehicles', 'Vehicles');
+
+                // Display Locations
+                iasb_display_entities($post_id, 'iasb_story_locations', 'Locations');
+
+                // Display Lore
+                iasb_display_entities($post_id, 'iasb_story_lore', 'Lore');
+
+                // Display Organizations
+                iasb_display_entities($post_id, 'iasb_story_organizations', 'Organizations');
+
+                // Display Laws
+                iasb_display_entities($post_id, 'iasb_story_laws', 'Laws');
+                ?>
+            </div>
+
+        </article>
+
+        <?php
+
+    endwhile;
+endif;
+
+get_footer();
 ```
 
-### **Step 6: Testing**
+**Explanation:**
 
-1. **Activate the Plugin:**
+- **Function `iasb_display_entities()`:** A helper function to display entities associated with the story.
+- **Displaying Entities:** Calls `iasb_display_entities()` for each entity type, passing the ACF field name and label.
+- **ACF Fields in Story:** Ensure you've added ACF relationship fields to associate entities with stories (covered in Step 5).
 
-   - In your WordPress dashboard, go to **Plugins**.
-   - Find **CYOA Entities** and click **Activate**.
+---
 
-2. **Add Content:**
+## **Step 5: Add ACF Relationship Fields to Stories**
 
-   - Create new items, weapons, etc., using the new CPTs.
-   - Fill in the custom fields using ACF.
+To associate entities with stories, we'll add relationship fields to the **Story** post type.
 
-3. **Include Entities in Stories:**
+### **1. Create Story Entities Field Group**
 
-   - Use the ACF shortcodes or custom shortcodes within your CYOA stories to display entity information.
+1. **Navigate to:** **Custom Fields > Add New**.
+2. **Field Group Title:** **Story Entities**.
+3. **Location Rules:** Show this field group if **Post Type** is equal to **Story** (`iasb_story` or your story CPT).
+4. **Add Fields:**
 
-4. **View on Frontend:**
+   - **Items**
+     - Field Label: **Items**
+     - Field Name: `iasb_story_items`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Items** (`iasb_item`).
 
-   - Navigate to your stories and ensure the entities display correctly.
+   - **Weapons**
+     - Field Label: **Weapons**
+     - Field Name: `iasb_story_weapons`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Weapons** (`iasb_weapon`).
+
+   - **Vehicles**
+     - Field Label: **Vehicles**
+     - Field Name: `iasb_story_vehicles`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Vehicles** (`iasb_vehicle`).
+
+   - **Locations**
+     - Field Label: **Locations**
+     - Field Name: `iasb_story_locations`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Locations** (`iasb_location`).
+
+   - **Lore**
+     - Field Label: **Lore**
+     - Field Name: `iasb_story_lore`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Lore** (`iasb_lore`).
+
+   - **Organizations**
+     - Field Label: **Organizations**
+     - Field Name: `iasb_story_organizations`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Organizations** (`iasb_organization`).
+
+   - **Laws**
+     - Field Label: **Laws**
+     - Field Name: `iasb_story_laws`
+     - Field Type: **Relationship**
+     - Post Type Filter: Select **Laws** (`iasb_law`).
+
+5. **Publish** the field group.
+
+---
+
+## **Step 6: Activate the Plugin**
+
+- Go to **Plugins** in your WordPress dashboard.
+- Find **CYOA Entities** in the list.
+- Click **Activate**.
+
+---
+
+## **Step 7: Add Content to Your Entities**
+
+### **1. Add Items**
+
+- Go to **Items > Add New**.
+- Enter the item title.
+- Fill in the ACF fields (Item Type, Rarity, Value, Description).
+- Add a featured image if desired.
+- Publish the item.
+
+### **2. Add Other Entities**
+
+Repeat similar steps for Weapons, Vehicles, Locations, Lore, Organizations, and Laws.
+
+---
+
+## **Step 8: Associate Entities with Stories**
+
+- Edit a story post.
+- In the **Story Entities** metabox (added via ACF), select the entities related to the story.
+- Update or publish the story.
+
+---
+
+## **Step 9: Test the Implementation**
+
+- View a story on the frontend.
+- Confirm that the associated entities are displayed correctly in the **story-entities** section.
+- View an item page to ensure the custom fields are displayed as per the item template.
 
 ---
 
@@ -330,9 +436,10 @@ Here's the complete `cyoa-entities.php` file:
 <?php
 /*
 Plugin Name: CYOA Entities
-Description: Adds custom post types and fields for the CYOA Story Builder plugin.
+Description: Adds custom post types and integrates entities with the CYOA Story Builder plugin.
 Version: 1.0
 Author: Your Name
+Text Domain: cyoa-entities
 */
 
 // Prevent direct access
@@ -343,13 +450,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register custom post types
 function cyoa_register_custom_post_types() {
     $entity_types = [
-        'item'          => 'Item',
-        'weapon'        => 'Weapon',
-        'vehicle'       => 'Vehicle',
-        'location'      => 'Location',
-        'lore'          => 'Lore',
-        'organization'  => 'Organization',
-        'law'           => 'Law',
+        'iasb_item'          => 'Item',
+        'iasb_weapon'        => 'Weapon',
+        'iasb_vehicle'       => 'Vehicle',
+        'iasb_location'      => 'Location',
+        'iasb_lore'          => 'Lore',
+        'iasb_organization'  => 'Organization',
+        'iasb_law'           => 'Law',
     ];
 
     foreach ( $entity_types as $slug => $singular ) {
@@ -367,100 +474,39 @@ function cyoa_register_custom_post_types() {
             'view_item'             => 'View ' . $singular,
             'all_items'             => 'All ' . $plural,
             'search_items'          => 'Search ' . $plural,
-            'parent_item_colon'     => 'Parent ' . $plural . ':',
             'not_found'             => 'No ' . strtolower( $plural ) . ' found.',
             'not_found_in_trash'    => 'No ' . strtolower( $plural ) . ' found in Trash.',
+            'parent_item_colon'     => '',
+            'menu_name'             => $plural,
         ];
 
         $args = [
             'labels'             => $labels,
             'public'             => true,
-            'publicly_queryable' => true,
-            'show_in_menu'       => true,
-            'query_var'          => true,
-            'rewrite'            => [ 'slug' => $slug ],
-            'capability_type'    => 'post',
             'has_archive'        => true,
-            'hierarchical'       => false,
-            'menu_position'      => null,
-            'supports'           => [ 'title', 'editor', 'author', 'thumbnail', 'excerpt', 'comments' ],
+            'rewrite'            => [ 'slug' => strtolower( $plural ) ],
+            'supports'           => [ 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ],
             'show_in_rest'       => true,
+            'taxonomies'         => [],
         ];
 
         register_post_type( $slug, $args );
     }
 }
 add_action( 'init', 'cyoa_register_custom_post_types' );
-
-// Shortcode to display entity information
-function cyoa_entity_info_shortcode( $atts ) {
-    $atts = shortcode_atts( array(
-        'id'   => null,
-        'type' => '',
-    ), $atts, 'entity_info' );
-
-    if ( ! $atts['id'] || ! $atts['type'] ) {
-        return '';
-    }
-
-    $post = get_post( $atts['id'] );
-
-    if ( ! $post || $post->post_type !== $atts['type'] ) {
-        return '';
-    }
-
-    setup_postdata( $post );
-
-    ob_start();
-
-    // Customize the output based on entity type
-    if ( 'item' === $atts['type'] ) {
-        ?>
-        <div class="entity-item">
-            <h2><?php the_title(); ?></h2>
-            <p><?php the_field( 'description' ); ?></p>
-            <ul>
-                <li><strong>Item Type:</strong> <?php the_field( 'item_type' ); ?></li>
-                <li><strong>Rarity:</strong> <?php the_field( 'rarity' ); ?></li>
-                <li><strong>Value:</strong> <?php the_field( 'value' ); ?></li>
-            </ul>
-        </div>
-        <?php
-    }
-    // Add cases for other entity types...
-
-    wp_reset_postdata();
-
-    return ob_get_clean();
-}
-add_shortcode( 'entity_info', 'cyoa_entity_info_shortcode' );
 ```
 
 ---
 
-## **Additional Tips**
+## **Additional Notes**
 
-- **Custom Taxonomies:** You might want to add custom taxonomies (e.g., categories or tags) specific to your entities.
-
-- **Permissions:** Adjust `capability_type` and `capabilities` in the CPT arguments if you need custom permissions.
-
-- **Styles and Scripts:** Enqueue custom styles or scripts in your plugin to style the entity displays.
-
-  ```php
-  function cyoa_enqueue_scripts() {
-      wp_enqueue_style( 'cyoa-entities-style', plugin_dir_url( __FILE__ ) . 'css/cyoa-entities.css' );
-  }
-  add_action( 'wp_enqueue_scripts', 'cyoa_enqueue_scripts' );
-  ```
-
-  Create a `css` folder in your plugin directory and add a `cyoa-entities.css` file for styling.
-
-- **Error Handling:** Enhance your shortcodes with better error handling and user feedback.
-
-- **Extensibility:** Organize your code into separate files for better maintenance as your plugin grows.
+- **Custom Taxonomies:** If you need taxonomies (e.g., categories or tags) for your entities, you can register them similarly using `register_taxonomy`.
+- **Template Hierarchy:** Ensure your theme supports custom templates for CPTs. If not, you may need to create a child theme or modify your theme.
+- **Styling:** Add CSS styles to your theme or plugin to style the entity displays.
+- **ACF Pro Features:** If you have ACF Pro, you can use features like **Repeater Fields** and **Flexible Content** for more advanced custom fields.
 
 ---
 
 ## **Conclusion**
 
-By creating a custom plugin and using ACF, you've added rich, customizable entity types to your CYOA Story Builder without altering its core functionality. This method keeps your plugin lightweight and maintainable while providing the flexibility to enhance your stories with detailed content.
+By creating this custom plugin, you've extended the functionality of your CYOA Story Builder plugin to include new entity types, leveraging ACF for custom fields. This approach keeps your customizations modular and maintainable.
