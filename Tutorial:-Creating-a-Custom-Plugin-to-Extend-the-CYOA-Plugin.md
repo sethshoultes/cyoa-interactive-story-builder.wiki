@@ -1,4 +1,4 @@
-Creating a custom WordPress plugin that adds new entity types—such as **Items**, **Weapons**, **Vehicles**, **Locations**, **Lore**, **Organizations**, and **Laws**—to your CYOA (Choose Your Own Adventure) Story Builder plugin using Advanced Custom Fields (ACF). This approach allows you to extend the functionality without modifying the original plugin.
+Creating a custom WordPress plugin that adds new entity types—such as **Items**, **Weapons**, **Vehicles**, **Locations**, **Lore**, **Organizations**, and **Laws**—to your CYOA (Choose Your Own Adventure) Story Builder plugin using [Advanced Custom Fields](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Tutorial:-Using-ACF-to-Enhance-the-CYOA-Story-Builder-Plugin) (ACF). This approach allows us to extend the functionality without modifying the original plugin.
 
 ---
 
