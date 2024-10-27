@@ -446,10 +446,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register custom post types
 function cyoa_register_custom_post_types() {
     $entity_types = [
-        'iasb_item'          => 'Item',
-        'iasb_weapon'        => 'Weapon',
-        'iasb_vehicle'       => 'Vehicle',
-        'iasb_location'      => 'Location',
         'iasb_lore'          => 'Lore',
         'iasb_organization'  => 'Organization',
         'iasb_law'           => 'Law',
