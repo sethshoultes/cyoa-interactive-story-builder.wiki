@@ -26,7 +26,7 @@ This WordPress plugin allows you to create interactive, [choose-your-own-adventu
 
 - **Choices**: Display choices to readers, allowing them to decide the next path.
 - **Next Episode Links**: Automatically generate links to the next episode or season.
-- **Parallel Universe Switching**: Let users explore alternate versions of episodes.
+- **Parallel Universe Switching**: Let users explore alternate versions of episodes. [[Docs](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Alternate-Universe-Feature-Documentation)]
 
 ### User Progress Tracking
 
@@ -173,4 +173,4 @@ Yes, user progress tracking is available for logged-in users. This allows users 
 
 ### How do I create alternate universes or storylines?
 
-Use the Parallel Universe and Storyline taxonomies to categorize your story segments. Create alternate versions by assigning different universes or storylines to similar episodes.
+Use the Parallel Universe and Storyline taxonomies to categorize your story segments. By assigning different universes or storylines to similar episodes, you can create alternate versions. See the [Wiki](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Alternate-Universe-Feature-Documentation) for more details.
