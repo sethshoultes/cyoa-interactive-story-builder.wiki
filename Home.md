@@ -26,7 +26,7 @@ This WordPress plugin allows you to create interactive, [choose-your-own-adventu
 
 - **Choices**: Display choices to readers, allowing them to decide the next path.
 - **Next Episode Links**: Automatically generate links to the next episode or season.
-- **Parallel Universe Switching**: Let users explore alternate versions of episodes. [[Docs](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Alternate-Universe-Feature-Documentation)]
+- **Parallel Universe Switching**: Let users explore alternate versions of episodes. [[Docs](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Feature-Documentation:-Alternate-Universes)]
 
 ### User Progress Tracking
 
