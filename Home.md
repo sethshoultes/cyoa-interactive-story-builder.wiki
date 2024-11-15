@@ -5,7 +5,7 @@ Welcome to the cyoa-interactive-story-builder wiki!
 This WordPress plugin lets you create interactive, [choose-your-own-adventure-style stories](https://adventurebuildr.com/) directly on your WordPress site. Engage your readers by letting them decide the course of the story, making for a unique and personalized reading experience.
 
 Here's an example of the choices at the end of a story:
-![Choose Your Adventure Story Example](https://adventurebuildrstorage.storage.googleapis.com/wp-content/uploads/2024/11/15121330/choose-your-adventure-story-example.png)
+![Choose Your Adventure Story Example](https://adventurebuildrstorage.storage.googleapis.com/wp-content/uploads/2024/11/15121729/choose-your-adventure-story-example-1.png)
 
 ## Features
 
