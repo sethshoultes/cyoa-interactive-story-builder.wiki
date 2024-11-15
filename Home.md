@@ -13,7 +13,7 @@ This WordPress plugin allows you to create interactive, [choose-your-own-adventu
 
 ### Taxonomies
 
-- **Parallel Universes**: Create [alternate versions](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Alternate-Universe-Feature-Documentation) of stories.
+- **Parallel Universes**: Create [alternate versions](https://github.com/sethshoultes/cyoa-interactive-story-builder/wiki/Feature-Documentation:-Alternate-Universes) of stories.
 - **Storylines**: Organize stories into different narratives.
 - **Character Types, Location Types, etc.**: Categorize your entities for better organization.
 
