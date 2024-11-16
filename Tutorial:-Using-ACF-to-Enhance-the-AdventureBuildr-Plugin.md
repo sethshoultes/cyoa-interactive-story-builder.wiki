@@ -1,16 +1,16 @@
 You can use [Advanced Custom Fields](https://www.advancedcustomfields.com/) (ACF) to add these entity types without adding further features to your plugin. ACF allows you to create custom fields and custom post types (CPTs) to store and display additional content types like Lore, Organizations, and Laws. This approach keeps your plugin streamlined while extending its functionality through ACF.
 
-Below is a step-by-step tutorial on how to use ACF to add these entity types to your [CYOA Story Builder](https://github.com/sethshoultes/cyoa-interactive-story-builder) WordPress plugin.
+Below is a step-by-step tutorial on how to use ACF to add these entity types to your [AdventureBuildr](https://github.com/sethshoultes/cyoa-interactive-story-builder) WordPress plugin.
 
 ---
 
-# **Tutorial: Using ACF to Enhance the CYOA Story Builder Plugin**
+# **Tutorial: Using ACF to Enhance the AdventureBuildr Plugin**
 
-**Objective:** Learn how to use Advanced Custom Fields (ACF) to add new entity types—such as Lore, Organizations, and Laws—to your stories created with the CYOA Story Builder plugin.
+**Objective:** Learn how to use Advanced Custom Fields (ACF) to add new entity types—such as Lore, Organizations, and Laws—to your stories created with the AdventureBuildr plugin.
 
 **Prerequisites:**
 
-- WordPress installed with the [CYOA Story Builder](https://github.com/sethshoultes/cyoa-interactive-story-builder) plugin activated.
+- WordPress installed with the [AdventureBuildr](https://github.com/sethshoultes/cyoa-interactive-story-builder) plugin activated.
 - ACF plugin installed and activated (the free version is sufficient, but ACF Pro offers more features).
 - Optional: Familiarity with WordPress custom post types (CPTs) and basic theme editing.
 
@@ -33,7 +33,7 @@ Below is a step-by-step tutorial on how to use ACF to add these entity types to 
 
 ## **Introduction**
 
-The CYOA (Choose-Your-Own-Adventure) Story Builder plugin empowers you to create interactive, branching narratives within WordPress. To enhance the depth and richness of your stories, you can introduce new entity types like **Items**, **Weapons**, **Vehicles**, **Locations**, **Lore**, **Organizations**, and **Laws**. By using Advanced Custom Fields (ACF), you can add these entities without modifying the core plugin, keeping your customization maintainable and future-proof.
+The AdventureBuildr CYOA (Choose-Your-Own-Adventure) Story Builder plugin for WordPress empowers you to create interactive, branching narratives within the WordPress content management system. To enhance the depth and richness of your stories, you can introduce new entity types like **Items**, **Weapons**, **Vehicles**, **Locations**, **Lore**, **Organizations**, and **Laws**. By using Advanced Custom Fields (ACF), you can add these entities without modifying the core plugin, keeping your customization maintainable and future-proof.
 
 In this tutorial, we'll walk through adding these new entities using ACF, updating your existing item template to display custom fields, and modifying your story template to include and display the new entities.
 
@@ -514,7 +514,7 @@ If you want to reference entities directly within your story content, you can:
 
 ## **Conclusion**
 
-By updating your item and story templates and using ACF to add custom fields and relationships, you've enhanced the functionality of your CYOA Story Builder plugin without modifying its core code. This approach allows you to maintain a clean, maintainable setup while enriching your stories with detailed entities that provide depth and immersion for your readers.
+By updating your item and story templates and using ACF to add custom fields and relationships, you've enhanced the functionality of the AdventureBuildr plugin without modifying its core code. This approach allows you to maintain a clean, maintainable setup while enriching your stories with detailed entities that provide depth and immersion for your readers.
 
 ---
 
